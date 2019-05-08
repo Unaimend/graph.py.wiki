@@ -18,5 +18,5 @@ We would then implement all those Tree algorithms on the Tree class, this class 
 
 **Disadvantages** 
 
-* Efficiency: the conversion to and from the tree representation seems like it would be not really 
+* Efficiency: the conversion to and from the tree representation seems like it would be not really efficient
 
