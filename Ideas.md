@@ -11,3 +11,12 @@ class Tree()
 ```
 
 We would then implement all those Tree algorithms on the Tree class, this class could also be used as a base class for things like AVL, B, BST and other kinds of Trees
+
+**Advantages** 
+
+* Ease of implementation for all the algorithms
+
+**Disadvantages** 
+
+* Efficiency: the conversion to and from the tree representation seems like it would be not really 
+
