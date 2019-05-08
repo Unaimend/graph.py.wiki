@@ -1,0 +1,13 @@
+# Data Structures
+
+Example: Convert a given BT to a BST. The problem is that all graphs are represented by and adj. List/Matrix at the moment and I am not sure if most of the Tree algorithms can be implement elegantly(?)/efficiently on such a data structure, so I have to decide if it makes sense to transform to a tree class like
+
+```Python
+class Tree()
+    def __init__(self.adjaceny_list, self.adj_matrix):
+        somehow convert adj_.. to a tree
+    def to_adj_..():
+        return a tree converted to an adj_thingy     
+```
+
+We would then implement all those Tree algorithms on the Tree class, this class could also be used as a base class for things like AVL, B, BST and other kinds of Trees
