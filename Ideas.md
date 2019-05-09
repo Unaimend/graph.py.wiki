@@ -9,40 +9,32 @@ Example: Convert a given BT to a BST. The problem is that all graphs are represe
 #Stupid idea I only want to executre the algos. on this representation, when I want to draw the drew I will convert it back to a GraphVisual
 
 class Tree()
-    # TODO Move build_tree and helper into one function
-    def __init__(self, node_adj_list: List[GraphNode]):
+    # TODO Define Iterator behavior
+    def __init__(self, root: GraphNode, node_adj_list: List[List[GraphNode]]):
         #TODO Check if graph can be represented as a tree(see definition)
+        #This check could be make while building the tree in build tree(tink of cycle detention with dfs)
+        #At least the acyclic check can be made while building, the connectedness check hase to be made after the build step
         self.adj_list = node_adj_list
-        self.root = build_tree()
+        self.root = build_tree(None, children=self.node_adj_list[0],id=root.id, value=root.value)
 
-    def build_tree(self):
-        root = Tree_node(None, 
-            id=self.node_list[0].id,
-            value=self.node_list[0].value
-        )
-        root_children: List[TreeNode] = self.helper(root, self.node_adj_list[0]) 
-        root.set_children(root_children)
-        return root
-
-    def helper(self, parent, children: List[GraphNode]):
+    def build_tree(self, parent, children, id, value) -> TreeNode:
         if len(children) == 0:
-            return TreeNode(parent, [])
+            return TreeNode(parent, id, value, [])
         else:
+            tree_node =  TreeNode(None, id=id, value=value)
+            tree_node_children = list()
             for node in children:
-                tree_node = TreeNode(parent)
-                    id=node.id
-                    value=node.value
-                )
-                tree_node_children = self.helper(tree_node, self.node_adj_list[node.id])
-                tree_node.set_children(tree_node_children)
-                children.append(tree_node)
+                tree_node_child = self.build_tree(parent=tree_node, children=self.node_adj_list[node.id], id=node.id, value=node.value)
+                tree_node_children.append(tree_node)
+            tree_node.set_children(tree_node_children)
             return tree_node
 
-    def to_adj_..():
-        return a tree converted to an adj_thingy     
+    def to_adj_():
+        pass
+        # return a tree converted to an adj_thingy     
 
 class TreeNode():
-    def __init__(parent: TreeNode, children=list(), id: int, value);
+    def __init__(parent: TreeNode, id: int, value=None, children: List[TreeNode]=list())
         self.id = id
         self.value = value
         self.parent = parent
