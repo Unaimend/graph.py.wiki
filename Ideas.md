@@ -7,41 +7,47 @@ Example: Convert a given BT to a BST. The problem is that all graphs are represe
 ```Python
 #TODO Does its make sense that this class inherits from GraphVisual(ofc we should refactor GraphVisual in that case).
 #Stupid idea I only want to executre the algos. on this representation, when I want to draw the drew I will convert it back to a GraphVisual
+class TreeNode:
+    def __init__(self, parent, id: int, value, children):
+        self.id = id
+        self.value = value
+        self.parent = parent
+        self.children = children
 
-class Tree()
+    def set_children(self, children):
+        self.children = children
+
+class Tree:
     # TODO Define Iterator behavior
-    def __init__(self, root: GraphNode, node_adj_list: List[List[GraphNode]]):
+    def __init__(self, root, node_adj_list):
         #TODO Check if graph can be represented as a tree(see definition)
         #This check could be make while building the tree in build tree(tink of cycle detention with dfs)
         #At least the acyclic check can be made while building, the connectedness check hase to be made after the build step
-        self.adj_list = node_adj_list
-        self.root = build_tree(None, children=self.node_adj_list[0],id=root.id, value=root.value)
 
-    def build_tree(self, parent, children, id, value) -> TreeNode:
+        self.node_adj_list = node_adj_list
+        self.root = self.build_tree(parent_=None, children=self.node_adj_list[0],id_=root.id, value_=root.value)
+
+        for x in (self.root.children):
+            print(x.id)
+
+    def build_tree(self, parent_, children, id_, value_) -> TreeNode:
+        print("CHIL", children)
         if len(children) == 0:
-            return TreeNode(parent, id, value, [])
+            return TreeNode(parent_, id_, value_, [])
         else:
-            tree_node =  TreeNode(None, id=id, value=value)
+            tree_node =  TreeNode(None, id_, value_, [])
             tree_node_children = list()
             for node in children:
-                tree_node_child = self.build_tree(parent=tree_node, children=self.node_adj_list[node.id], id=node.id, value=node.value)
-                tree_node_children.append(tree_node)
+                print("node", node)
+                tree_node_child = self.build_tree(parent_=tree_node, children=self.node_adj_list[node.id], id_=node.id, value_=node.value)
+                tree_node_children.append(tree_node_child)
             tree_node.set_children(tree_node_children)
             return tree_node
 
     def to_adj_():
         pass
-        # return a tree converted to an adj_thingy     
+        # return a tree converted to an adj_thingy
 
-class TreeNode():
-    def __init__(parent: TreeNode, id: int, value=None, children: List[TreeNode]=list())
-        self.id = id
-        self.value = value
-        self.parent = parent
-        self.children = children
-    
-    def set_children(children):
-        self.children = children
 ```
 
 We would then implement all those tree algorithms on the tree class, this class could also be used as a base class for things like AVL, B, BST and other kinds of trees
