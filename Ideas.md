@@ -52,6 +52,9 @@ class Tree:
 
 We would then implement all those tree algorithms on the tree class, this class could also be used as a base class for things like AVL, B, BST and other kinds of trees
 
+## Iterator for Tree
+https://stackoverflow.com/questions/6914803/python-iterator-through-tree-with-list-of-children
+https://brewing.codes/2017/01/10/efficient-iterators-in-python/
 **Advantages** 
 
 * Ease of implementation for all the algorithms
@@ -111,3 +114,12 @@ A **red-black tree** is a BST which satisfies:
  3. Every leaf(NIL) is black
  4. If a node is red, then both its children are black
  5. For each node, all simple paths from the node to the descendant leaves contain the same number of black nodes
+
+## Drawing Algorithms
+
+### Misc.
+Spectral graph drawing: http://www.cis.upenn.edu/~cis515/cis515-15-graph-drawing.pdf
+
+http://www.cs.yale.edu/homes/spielman/561/
+
+### BT, BST
