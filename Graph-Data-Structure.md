@@ -33,7 +33,7 @@ we end up with to edges per adjacent pair of nodes which is wasting memory and s
 Also we can save space for undirected graphs because if $$j \in Adj[i] \land j > i \implies i \in Adj[j]$$ for i,j indices of existing nodes.
 This means that we dont have to save the nodes for which this implication is true because we can infer their existence.
 
-*Question* Is it worth it to save this space or should we add a method which converts the adj. list to the "not cyclic" version.
+**Question** Is it worth it to save this space or should we add a method which converts the adj. list to the "not cyclic" version.
 * Should we internally support all three representations or focus on one and convert when necessay, and if we use all three can we design the interface in way
 which hides all ugliness
 
@@ -56,7 +56,7 @@ we end up with to edges per adjacent pair of nodes which is wasting memory and s
 There is one problem with this representation, at least for undirected graphs, the adj. matrix is symmetrical which
 means that it's unnecessary to save the whole matrix instead only the elements above the main diagonal could be saved.
 
-*Question* Is it worth it to save this space or should we add a method which converts the adj. list to the "not cyclic" version.
+**Question** Is it worth it to save this space or should we add a method which converts the adj. list to the "not cyclic" version.
 * Should we internally support all three representations or focus on one and convert when necessay, and if we use all three can we design the interface in way
 which hides all ugliness
 ## "Dict"-Representation
