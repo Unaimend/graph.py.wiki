@@ -1,12 +1,17 @@
-# Problem
-How to represent a graph as a data structure 
+# Problems
+* How to represent a graph as a data structure which 
+ 1. is efficiently traversable
+ 2. does not waste memory
+ 3. is nice/ellegant to work with
+* Should we internally support all three representations or focus on one and convert when necessay?
+* Nodes shoule be able to contain "values", how to we connect the abstract graph representations with those values?
 
 # Details
-We have to consider three different kinds of graph representations 
-
+We have to consider three different kinds of graph representations.
+Actually there are more to consider but I want to focuse on those three.
 ## Adjacency list\
 
-We can represent a graph as an adjacency list.
+We can represent a graph as an adjacency list. 
 ```
 [
   [0,1,2,3],
@@ -15,13 +20,17 @@ We can represent a graph as an adjacency list.
   [0],
 ]
 ```
-
+### Problem 
 With this representation we have to watch out in the edge generation step because if we generate an edge for every pair of nodes in the list
-we end up with to edges per adjacent pair of nodes which is wasting memory and speed for a lot of the algorithms beaucse we traverse "the same" edge twice.
+we end up with to edges per adjacent pair of nodes which is wasting memory and speed for a lot of the algorithms because we traverse "the same" edge twice.
 
-
+### Optimization
 Also we can save space for undirected graphs because if $$j \in Adj[i] \land j > i \implies i \in Adj[j]$$ for i,j indices of existing nodes.
-which means that we dont have to save the nodes for which this implication is true.
+This means that we dont have to save the nodes for which this implication is true because we can infer their existence.
+
+*Question* Is it worth it to save this space or should we add a method which converts the adj. list to the "not cyclic" version.
+
+
 ## Adjacency matrix
 
 We can represent a graph a an adjenceny matrix.
@@ -33,8 +42,14 @@ We can represent a graph a an adjenceny matrix.
   [1,0,0,0],
 ]
 ```
+### Problem 
+With this representation we have to watch out in the edge generation step because if we generate an edge for every pair of nodes in the list
+we end up with to edges per adjacent pair of nodes which is wasting memory and speed for a lot of the algorithms because we traverse "the same" edge twice.
 
 ### Optimization
 There is one problem with this representation, at least for undirected graphs, the adj. matrix is symmetrical which
 means that it's unnecessary to save the whole matrix instead only the elements above the main diagonal could be saved.
+
+
+*Question* Is it worth it to save this space or should we add a method which converts the adj. matrix to the "not cyclic" version.
 ## "Dict"-Representation
