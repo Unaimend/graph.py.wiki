@@ -20,7 +20,7 @@ With this representation we have to watch out in the edge generation step becaus
 we end up with to edges per adjacent pair of nodes which is wasting memory and speed for a lot of the algorithms beaucse we traverse "the same" edge twice.
 
 
-Also we can save space for undirected graphs because if j $$a \in Adj[i]$$ for 
+Also we can save space for undirected graphs because if $$j \in Adj[i] \and j > i then i \in Adj[j]$$ 
 ## Adjacency matrix
 
 We can represent a graph a an adjenceny matrix.
