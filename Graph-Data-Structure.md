@@ -20,7 +20,8 @@ With this representation we have to watch out in the edge generation step becaus
 we end up with to edges per adjacent pair of nodes which is wasting memory and speed for a lot of the algorithms beaucse we traverse "the same" edge twice.
 
 
-Also we can save space for undirected graphs because if $$j \in Adj[i] \land j > i \implies i \in Adj[j]$$ 
+Also we can save space for undirected graphs because if $$j \in Adj[i] \land j > i \implies i \in Adj[j]$$ for i,j indices of existing nodes.
+which means that we dont have to save the nodes for which this implication is true.
 ## Adjacency matrix
 
 We can represent a graph a an adjenceny matrix.
