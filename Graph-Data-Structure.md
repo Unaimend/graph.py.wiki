@@ -7,7 +7,6 @@ We have to consider three different kinds of graph representations
 ## Adjacency list
 
 ## Adjacency matrix
-![text](adj_mat_waste.jpg)
 
 
 ## "Dict"-Representation
